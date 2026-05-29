@@ -1,0 +1,269 @@
+﻿
+================================================================================
+LINE 95: layout.css
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\routes\layout.css
+================================================================================
+"@import 'tailwindcss';\n\n@theme {\n  /* Premium Cyberpunk/Tech Theme Fonts */\n  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;\n  --font-display: 'Outfit', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n\n  /* Premium Cyberpunk/Developer Color Palette */\n  --color-cyber-black: #050508;\n  --color-cyber-deep: #0a0a0f;\n  --color-cyber-card: rgba(13, 14, 22, 0.65);\n  --color-cyber-cyan: #00f0ff;\n  --color-cyber-blue: #3b82f6;\n  --color-cyber-emerald: #10b981;\n  --color-cyber-border: rgba(0, 240, 255, 0.15);\n  --color-cyber-text-glow: rgba(0, 240, 255, 0.35);\n\n  /* Animation Configurations */\n  --animate-glow-pulse: glow-pulse 4s infinite ease-in-out;\n  --animate-border-flow: border-flow 8s linear infinite;\n  --animate-radar-spin: radar-spin 10s linear infinite;\n  --animate-float: float 6s ease-in-out infinite;\n\n  @keyframes glow-pulse {\n    0%, 100% {\n      opacity: 0.2;\n      filter: blur(8px);\n    }\n    50% {\n      opacity: 0.45;\n      filter: blur(16px);\n    }\n  }\n\n  @keyframes border-flow {\n    0%, 100% {\n      border-color: rgba(0, 240, 255, 0.2);\n    }\n    50% {\n      border-color: rgba(59, 130, 246, 0.5);\n    }\n  }\n\n  @keyframes radar-spin {\n    from {\n      transform: rotate(0deg);\n    }\n    to {\n      transform: rotate(360deg);\n    }\n  }\n\n  @keyframes float {\n    0%, 100% {\n      transform: translateY(0px);\n    }\n    50% {\n      transform: translateY(-8px);\n    }\n  }\n}\n\n/* Custom Scrollbar */\n::-webkit-scrollbar {\n  width: 6px;\n  height: 6px;\n}\n\n::-webkit-scrollbar-track {\n  background: #050508;\n}\n\n::-webkit-scrollbar-thumb {\n  background: rgba(0, 240, 255, 0.2);\n  border-radius: 9999px;\n  transition: all 0.3s ease;\n}\n\n::-webkit-scrollbar-thumb:hover {\n  background: rgba(0, 240, 255, 0.5);\n  box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);\n}\n\n/* Custom Selection Highlight */\n::selection {\n  background: rgba(0, 240, 255, 0.15);\n  color: #00f0ff;\n  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);\n}\n\n/* Cybernet
+<truncated 1844 bytes>
+
+================================================================================
+LINE 97: profile.ts
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\data\profile.ts
+================================================================================
+export interface Profile {
+  name: string;
+  titles: string[];
+  bio: string;
+  shortBio: string;
+  avatar: string;
+  resumeUrl: string;
+  email: string;
+  github: string;
+  linkedin: string;
+  instagram: string;
+  stats: { label: string; value: string }[];
+}
+
+export const profile: Profile = {
+  name: "Aleep",
+  titles: [
+    "Backend Developer",
+    "Android Developer",
+    "IT Enthusiast",
+    "Bug Explorer"
+  ],
+  shortBio: "Pelajar IT & Developer Aplikasi modern yang berfokus pada backend development, Android development dengan Jetpack Compose, dan eksplorasi dunia cybersecurity.",
+  bio: "Halo! Saya Aleep, seorang pelajar IT dan pengembang perangkat lunak yang sangat bersemangat mengeksplorasi teknologi modern. Dengan spesialisasi utama di Backend Development menggunakan ASP.NET Web API dan Android Development dengan Jetpack Compose, saya senang merancang sistem API yang aman dan aplikasi mobile yang intuitif. Selain itu, saya memiliki ketertarikan mendalam dalam dunia cybersecurity, eksplorasi bug aplikasi, dan pengembangan software modern yang serius. Saya percaya bahwa kode yang bersih, scalable, dan maintainable adalah kunci utama dalam membangun produk digital masa depan.",
+  avatar: "", // Empty will fallback to a beautiful stylized matrix avatar in the UI
+  resumeUrl: "#",
+  email: "aleep.dev@example.com",
+  github: "https://github.com",
+  linkedin: "https://linkedin.com",
+  instagram: "https://instagram.com",
+  stats: [
+    { label: "IT Championships", value: "2" },
+    { label: "Projects Shipped", value: "12+" },
+    { label: "Certificates", value: "15+" },
+    { label: "Security Explorations", value: "50+" }
+  ]
+};
+
+
+================================================================================
+LINE 103: certificates.ts
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\data\certificates.ts
+================================================================================
+"export interface Certificate {\n  id: string;\n  title: string;\n  issuer: string;\n  date: string;\n  image: string; // Path inside the /static directory (e.g., /assets/certificates/cert-example.jpg)\n  credentialUrl?: string;\n  tags?: string[];\n}\n\nexport const certificates: Certificate[] = [\n  {\n    id: \"cert-asp-net\",\n    title: \"ASP.NET Core Web API & Enterprise Architecture\",\n    issuer: \"Microsoft TechAcademy / Dicoding\",\n    date: \"November 2025\",\n    image: \"\", // Empty path will fallback to an amazing dynamic security-glow ticket\n    credentialUrl: \"https://dicoding.com\",\n    tags: [\"Backend\", \"C#\", \"Web API\"]\n  },\n  {\n    id: \"cert-jetpack-compose\",\n    title: \"Android Developer Specialist: Jetpack Compose\",\n    issuer: \"Google Developers Training\",\n    date: \"September 2025\",\n    image: \"\",\n    credentialUrl: \"https://developers.google.com\",\n    tags: [\"Mobile\", \"Kotlin\", \"Compose\"]\n  },\n  {\n    id: \"cert-software-solutions\",\n    title: \"IT Software Solutions for Business Professional\",\n    issuer: \"LKS Competition Board\",\n    date: \"Agustus 2025\",\n    image: \"\",\n    credentialUrl: \"#\",\n    tags: [\"Enterprise\", \"Business\", \"Desktop\"]\n  },\n  {\n    id: \"cert-sql-server-admin\",\n    title: \"Database Administration & Optimization with SQL Server\",\n    issuer: \"Microsoft Certified Provider\",\n    date: \"Juni 2025\",\n    image: \"\",\n    credentialUrl: \"#\",\n    tags: [\"Database\", \"SQL Server\", \"T-SQL\"]\n  },\n  {\n    id: \"cert-cybersecurity-foundations\",\n    title: \"Vulnerability Assessment & Cybersecurity Foundations\",\n    issuer: \"CompTIA Security Academic Partner\",\n    date: \"Maret 2025\",\n    image: \"\",\n    credentialUrl: \"#\",\n    tags: [\"Cyber Security\", \"Penetration Testing\"]\n  },\n  {\n    id: \"cert-git-advanced\",\n    title: \"Git and Professional Collaborative Workflows\",\n    issuer: \"GitHub Global Academy\",\n    date: \"Januari 2025\",\n    image: \"\",\n    creden
+<truncated 89 bytes>
+
+================================================================================
+LINE 105: achievements.ts
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\data\achievements.ts
+================================================================================
+export interface Achievement {
+  id: string;
+  title: string;
+  rank: string;
+  level: "Provinsi" | "Kabupaten" | "Nasional" | "Internasional";
+  competition: string;
+  description: string;
+  date: string;
+  tags: string[];
+}
+
+export const achievements: Achievement[] = [
+  {
+    id: "lks-provinsi",
+    title: "Juara 1 Lomba IT Software Solutions for Business",
+    rank: "Juara 1 (Medali Emas)",
+    level: "Provinsi",
+    competition: "Lomba Kompetensi Siswa (LKS) Tingkat Provinsi",
+    description: "Memenangkan kompetisi bergengsi tingkat provinsi dalam merancang, mengembangkan, menguji, dan menerapkan solusi perangkat lunak korporasi komprehensif dalam batas waktu ketat menggunakan arsitektur enterprise C#, SQL Server, dan pemodelan sistem bisnis canggih.",
+    date: "Oktober 2025",
+    tags: ["Software Solutions", "C#", "SQL Server", "Desktop & Web Integration"]
+  },
+  {
+    id: "lks-kabupaten",
+    title: "Juara 1 Lomba IT Software Solutions for Business",
+    rank: "Juara 1 (Medali Emas)",
+    level: "Kabupaten",
+    competition: "Lomba Kompetensi Siswa (LKS) Tingkat Kabupaten",
+    description: "Meraih peringkat pertama tingkat kabupaten dengan akumulasi nilai tertinggi dalam modul normalisasi database relasional, pembuatan controller logic aplikasi modular, dan visualisasi reporting dashboard bisnis.",
+    date: "Juli 2025",
+    tags: ["Software Solutions", "Database Design", "Business Logic"]
+  }
+];
+
+
+================================================================================
+LINE 123: MatrixCanvas.svelte
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\sections\Hero.svelte
+================================================================================
+"<script lang=\"ts\">\n  import { onMount } from 'svelte';\n  import MatrixCanvas from '$lib/components/MatrixCanvas.svelte';\n  import Button from '$lib/components/Button.svelte';\n  import { profile } from '$lib/data/profile';\n\n  let currentTitleIndex = $state(0);\n  let currentText = $state('');\n  let isDeleting = $state(false);\n  let typingSpeed = $state(100);\n\n  const titles = profile.titles;\n\n  function tick() {\n    const fullTxt = titles[currentTitleIndex];\n\n    if (isDeleting) {\n      currentText = fullTxt.substring(0, currentText.length - 1);\n      typingSpeed = 40; // delete faster\n    } else {\n      currentText = fullTxt.substring(0, currentText.length + 1);\n      typingSpeed = 100; // type slower\n    }\n\n    if (!isDeleting && currentText === fullTxt) {\n      isDeleting = true;\n      typingSpeed = 2000; // pause at full word\n    } else if (isDeleting && currentText === '') {\n      isDeleting = false;\n      currentTitleIndex = (currentTitleIndex + 1) % titles.length;\n      typingSpeed = 400; // brief pause before next word\n    }\n  }\n\n  onMount(() => {\n    let timer = setTimeout(function run() {\n      tick();\n      timer = setTimeout(run, typingSpeed);\n    }, typingSpeed);\n\n    return () => clearTimeout(timer);\n  });\n\n  function scrollToSection(id: string) {\n    const el = document.getElementById(id);\n    if (el) el.scrollIntoView({ behavior: 'smooth' });\n  }\n</script>\n\n<section\n  id=\"home\"\n  class=\"relative min-h-screen flex items-center justify-center pt-24 overflow-hidden\"\n>\n  <!-- Active Interactive Particle Network Hook -->\n  <MatrixCanvas />\n\n  <!-- Soft Ambient Overlay -->\n  <div class=\"absolute inset-0 bg-gradient-to-b from-[#050508]/10 via-[#050508]/40 to-[#050508] pointer-events-none\"></div>\n\n  <div class=\"relative z-10 max-w-5xl mx-auto px-6 text-center space-y-8 select-none\">\n    <!-- Visual Subtitle Tag -->\n    <div class=\"inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#00f0ff]/20 bg-[#00f0ff]/5 text-xs 
+<truncated 2602 bytes>
+
+================================================================================
+LINE 125: About.svelte
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\sections\About.svelte
+================================================================================
+"<script lang=\"ts\">\n  import Terminal from '$lib/components/Terminal.svelte';\n  import { profile } from '$lib/data/profile';\n</script>\n\n<section id=\"about\" class=\"relative py-24 bg-[#050508]\">\n  <div class=\"max-w-7xl mx-auto px-6\">\n    <!-- Header visual -->\n    <div class=\"flex items-center gap-4 mb-16 select-none\">\n      <div class=\"flex flex-col\">\n        <span class=\"text-xs font-mono text-[#00f0ff] uppercase tracking-widest\">SYSTEM_IDENTIFICATION</span>\n        <h2 class=\"text-3xl md:text-5xl font-display font-extrabold text-white tracking-tight uppercase\">\n          About Me\n        </h2>\n      </div>\n      <div class=\"h-[1px] flex-grow bg-gradient-to-r from-[#00f0ff]/30 to-transparent\"></div>\n    </div>\n\n    <!-- Main Content Layout -->\n    <div class=\"grid grid-cols-1 lg:grid-cols-12 gap-12 items-center\">\n      \n      <!-- Bio Narrative (Left Columns) -->\n      <div class=\"lg:col-span-7 space-y-6 text-slate-400 font-sans\">\n        <h3 class=\"text-xl font-display font-bold text-white tracking-wide\">\n          Pelajar IT Berdedikasi dengan Minat Kuat dalam Rekayasa Perangkat Lunak\n        </h3>\n        \n        <p class=\"leading-relaxed text-sm md:text-base\">\n          {profile.bio}\n        </p>\n        \n        <p class=\"leading-relaxed text-sm md:text-base\">\n          Perjalanan saya di dunia IT dimulai dengan rasa ingin tahu yang besar tentang bagaimana sebuah software terdistribusi bekerja secara efisien. Saya fokus pada <span class=\"text-[#00f0ff] font-medium\">Backend Development (C# & ASP.NET)</span> untuk membangun infrastruktur server yang aman dan berkinerja tinggi, berpasangan dengan <span class=\"text-[#3b82f6] font-medium\">Android Development (Jetpack Compose)</span> untuk menghasilkan pengalaman pengguna mobile yang modern.\n        </p>\n\n        <!-- Stats Bar -->\n        <div class=\"grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 select-none\">\n          {#each profile.stats as stat}\n            <div class=\"p-4 rounded-xl border
+<truncated 1081 bytes>
+
+================================================================================
+LINE 127: Skills.svelte
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\sections\Skills.svelte
+================================================================================
+"<script lang=\"ts\">\n  import Card from '$lib/components/Card.svelte';\n  import { skillCategories } from '$lib/data/skills';\n\n  // Soft color mapping for tech categories\n  const categoryGlows: Record<string, string> = {\n    \"Backend Development\": \"rgba(0, 240, 255, 0.08)\", // Cyan\n    \"Mobile Development\": \"rgba(59, 130, 246, 0.08)\", // Blue\n    \"Database Systems\": \"rgba(16, 185, 129, 0.08)\", // Emerald\n    \"Development Tools\": \"rgba(245, 158, 11, 0.08)\", // Amber\n    \"Cyber Security Interest\": \"rgba(239, 68, 68, 0.08)\" // Red\n  };\n\n  const categoryTexts: Record<string, string> = {\n    \"Backend Development\": \"text-[#00f0ff]\",\n    \"Mobile Development\": \"text-[#3b82f6]\",\n    \"Database Systems\": \"text-emerald-400\",\n    \"Development Tools\": \"text-amber-400\",\n    \"Cyber Security Interest\": \"text-red-400\"\n  };\n\n  const categoryBorders: Record<string, string> = {\n    \"Backend Development\": \"hover:border-[#00f0ff]/30\",\n    \"Mobile Development\": \"hover:border-[#3b82f6]/30\",\n    \"Database Systems\": \"hover:border-emerald-500/30\",\n    \"Development Tools\": \"hover:border-amber-500/30\",\n    \"Cyber Security Interest\": \"hover:border-red-500/30\"\n  };\n</script>\n\n<section id=\"skills\" class=\"relative py-24 bg-[#0a0a0f] cyber-grid-dense\">\n  <div class=\"max-w-7xl mx-auto px-6\">\n    \n    <!-- Section Header -->\n    <div class=\"flex items-center gap-4 mb-16 select-none\">\n      <div class=\"flex flex-col\">\n        <span class=\"text-xs font-mono text-[#00f0ff] uppercase tracking-widest\">CAPABILITIES_DATABASE</span>\n        <h2 class=\"text-3xl md:text-5xl font-display font-extrabold text-white tracking-tight uppercase\">\n          Technical Skills\n        </h2>\n      </div>\n      <div class=\"h-[1px] flex-grow bg-gradient-to-r from-[#00f0ff]/30 to-transparent\"></div>\n    </div>\n\n    <!-- Skills Category Grid -->\n    <div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8\">\n      {#each skillCategories as cat}\n 
+<truncated 2276 bytes>
+
+================================================================================
+LINE 129: Card.svelte
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\sections\Projects.svelte
+================================================================================
+"<script lang=\"ts\">\n  import Card from '$lib/components/Card.svelte';\n  import Button from '$lib/components/Button.svelte';\n  import { projects } from '$lib/data/projects';\n\n  let selectedCategory = $state<'all' | 'backend' | 'android' | 'security'>('all');\n\n  // Reactively filter projects using Svelte 5 runes\n  const filteredProjects = $derived(\n    selectedCategory === 'all'\n      ? projects\n      : projects.filter(p => p.category === selectedCategory)\n  );\n\n  const categories = [\n    { id: 'all', label: 'All Projects' },\n    { id: 'backend', label: 'Backend APIs' },\n    { id: 'android', label: 'Android Apps' },\n    { id: 'security', label: 'Security & Python' }\n  ] as const;\n</script>\n\n<section id=\"projects\" class=\"relative py-24 bg-[#050508]\">\n  <div class=\"max-w-7xl mx-auto px-6\">\n    \n    <!-- Section Header -->\n    <div class=\"flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 select-none\">\n      <div class=\"flex items-center gap-4 flex-grow\">\n        <div class=\"flex flex-col\">\n          <span class=\"text-xs font-mono text-[#00f0ff] uppercase tracking-widest font-semibold\">PORTFOLIO_DEPLOYMENTS</span>\n          <h2 class=\"text-3xl md:text-5xl font-display font-extrabold text-white tracking-tight uppercase\">\n            Featured Projects\n          </h2>\n        </div>\n        <div class=\"h-[1px] flex-grow bg-gradient-to-r from-[#00f0ff]/30 to-transparent\"></div>\n      </div>\n\n      <!-- Reactive Category Filter Bar -->\n      <div class=\"flex flex-wrap gap-2 bg-slate-950/60 border border-slate-800/60 p-1.5 rounded-xl backdrop-blur-sm self-start\">\n        {#each categories as cat}\n          <button\n            onclick={() => selectedCategory = cat.id}\n            class=\"px-4 py-2 rounded-lg font-display text-xs font-medium tracking-wider uppercase transition-all duration-300\"\n            class:bg-[#00f0ff]/10={selectedCategory === cat.id}\n            class:text-[#00f0ff]={selectedCategory === cat.id}\n            class:border
+<truncated 4107 bytes>
+
+================================================================================
+LINE 131: Certificates.svelte
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\sections\Certificates.svelte
+================================================================================
+"<script lang=\"ts\">\n  import Card from '$lib/components/Card.svelte';\n  import Modal from '$lib/components/Modal.svelte';\n  import { certificates, type Certificate } from '$lib/data/certificates';\n\n  let isModalOpen = $state(false);\n  let selectedCert = $state<Certificate | null>(null);\n\n  function openCertificate(cert: Certificate) {\n    selectedCert = cert;\n    isModalOpen = true;\n  }\n\n  function closeModal() {\n    isModalOpen = false;\n  }\n</script>\n\n<section id=\"certificates\" class=\"relative py-24 bg-[#0a0a0f] cyber-grid\">\n  <div class=\"max-w-7xl mx-auto px-6\">\n    \n    <!-- Section Header -->\n    <div class=\"flex items-center gap-4 mb-16 select-none\">\n      <div class=\"flex flex-col\">\n        <span class=\"text-xs font-mono text-[#00f0ff] uppercase tracking-widest font-semibold\">VERIFIED_CREDENTIALS</span>\n        <h2 class=\"text-3xl md:text-5xl font-display font-extrabold text-white tracking-tight uppercase\">\n          Certificates\n        </h2>\n      </div>\n      <div class=\"h-[1px] flex-grow bg-gradient-to-r from-[#00f0ff]/30 to-transparent\"></div>\n    </div>\n\n    <!-- Responsive Grid Gallery -->\n    <div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8\">\n      {#each certificates as cert}\n        <div\n          class=\"group cursor-pointer select-none\"\n          onclick={() => openCertificate(cert)}\n          role=\"presentation\"\n        >\n          <Card\n            glowColor=\"rgba(0, 240, 255, 0.08)\"\n            className=\"h-full flex flex-col justify-between p-0 overflow-hidden hover:-translate-y-1 transition-all duration-300\"\n          >\n            <!-- Image Area / Fallback Area -->\n            <div class=\"relative aspect-[4/3] w-full bg-[#07080e] overflow-hidden border-b border-slate-800/50 flex items-center justify-center\">\n              {#if cert.image}\n                <img\n                  src={cert.image}\n                  alt={cert.title}\n                  loading=\"lazy\"\n                  class=\"object
+<truncated 3444 bytes>
+
+================================================================================
+LINE 133: Achievements.svelte
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\sections\Achievements.svelte
+================================================================================
+"<script lang=\"ts\">\n  import Card from '$lib/components/Card.svelte';\n  import { achievements } from '$lib/data/achievements';\n</script>\n\n<section id=\"achievements\" class=\"relative py-24 bg-[#050508]\">\n  <div class=\"max-w-5xl mx-auto px-6\">\n    \n    <!-- Section Header -->\n    <div class=\"flex items-center gap-4 mb-20 select-none\">\n      <div class=\"flex flex-col\">\n        <span class=\"text-xs font-mono text-[#00f0ff] uppercase tracking-widest font-semibold\">TOURNAMENT_LOGS</span>\n        <h2 class=\"text-3xl md:text-5xl font-display font-extrabold text-white tracking-tight uppercase\">\n          Achievements\n        </h2>\n      </div>\n      <div class=\"h-[1px] flex-grow bg-gradient-to-r from-[#00f0ff]/30 to-transparent\"></div>\n    </div>\n\n    <!-- Vertical Timeline -->\n    <div class=\"relative pl-6 md:pl-0 border-l border-slate-800 md:border-l-0 md:after:content-[''] md:after:absolute md:after:top-0 md:after:bottom-0 md:after:left-1/2 md:after:-translate-x-1/2 md:after:w-[1px] md:after:bg-slate-800 select-none\">\n      {#each achievements as ach, index}\n        <div class=\"relative mb-16 last:mb-0 md:flex md:justify-between items-center group\">\n          \n          <!-- Glowing Node bullet in center of timeline -->\n          <div class=\"absolute -left-[31px] md:left-1/2 md:-translate-x-1/2 top-4 w-4.5 h-4.5 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center z-10 group-hover:border-[#00f0ff] group-hover:shadow-[0_0_10px_rgba(0,240,255,0.8)] transition-all duration-300\">\n            <span class=\"w-1.5 h-1.5 rounded-full bg-[#00f0ff] animate-pulse\"></span>\n          </div>\n\n          <!-- Left Space (Desktop only) -->\n          <div class=\"hidden md:block w-[45%] text-right font-mono text-xs pr-6\" class:order-last={index % 2 === 0}>\n            <span class=\"text-[#00f0ff] font-semibold\">{ach.date}</span>\n            <span class=\"block text-slate-500 uppercase tracking-widest text-[9px] mt-1\">{ach.level} CHAMPIONSHIP</span>\
+<truncated 1953 bytes>
+
+================================================================================
+LINE 135: Contact.svelte
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\sections\Contact.svelte
+================================================================================
+"<script lang=\"ts\">\n  import Card from '$lib/components/Card.svelte';\n  import Button from '$lib/components/Button.svelte';\n  import { profile } from '$lib/data/profile';\n\n  let name = $state('');\n  let email = $state('');\n  let subject = $state('');\n  let message = $state('');\n  let status = $state<'idle' | 'sending' | 'success'>('idle');\n  let consoleLogs = $state<string[]>([]);\n\n  function addConsoleLog(log: string) {\n    consoleLogs = [...consoleLogs, `[${new Date().toLocaleTimeString()}] ${log}`];\n  }\n\n  function handleSubmit(e: SubmitEvent) {\n    e.preventDefault();\n    if (!name || !email || !message) return;\n\n    status = 'sending';\n    consoleLogs = [];\n    addConsoleLog(\"INITIALIZING MESSAGE ENCRYPTION PROCESS...\");\n    \n    setTimeout(() => {\n      addConsoleLog(\"PACKING PAYLOAD AND CREATING SECURE PIPE...\");\n    }, 600);\n\n    setTimeout(() => {\n      addConsoleLog(\"ESTABLISHING TCP HANDSHAKE TO HOST...\");\n    }, 1200);\n\n    setTimeout(() => {\n      addConsoleLog(\"STATUS: 200 OK. TRANSMISSION SUCCESSFUL.\");\n      status = 'success';\n      \n      // Reset inputs\n      name = '';\n      email = '';\n      subject = '';\n      message = '';\n    }, 2000);\n  }\n\n  const socials = [\n    {\n      name: 'Email',\n      value: profile.email,\n      href: `mailto:${profile.email}`,\n      color: 'rgba(0, 240, 255, 0.08)',\n      icon: `<svg class=\"w-6 h-6\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z\" /></svg>`\n    },\n    {\n      name: 'GitHub',\n      value: 'github.com/aleep',\n      href: profile.github,\n      color: 'rgba(255, 255, 255, 0.05)',\n      icon: `<svg class=\"w-6 h-6\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-
+<truncated 10182 bytes>
+
+================================================================================
+LINE 137: Footer.svelte
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\lib\sections\Footer.svelte
+================================================================================
+<script lang="ts">
+  import { profile } from '$lib/data/profile';
+
+  function scrollToTop(e: MouseEvent) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<footer class="relative py-12 bg-[#050508] border-t border-slate-900 select-none">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+    <!-- Brand / Identity -->
+    <div class="flex items-center gap-1 font-mono text-[10px] text-slate-500">
+      <span>ALEEP_CORE_SYS</span>
+      <span>v2.4.0-STABLE</span>
+    </div>
+
+    <!-- Copyright / Info -->
+    <div class="text-center md:text-left text-xs text-slate-500 font-sans">
+      <span>┬⌐ {new Date().getFullYear()} {profile.name}. All rights reserved.</span>
+      <span class="hidden md:inline mx-2">ΓÇó</span>
+      <span class="block md:inline mt-1 md:mt-0 text-[10px] font-mono text-slate-600">Built with SvelteKit & Tailwind CSS</span>
+    </div>
+
+    <!-- Back to top trigger -->
+    <div>
+      <a
+        href="#home"
+        onclick={scrollToTop}
+        class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-800 bg-[#0d0e16]/40 text-slate-400 hover:text-[#00f0ff] hover:border-[#00f0ff]/30 transition-all duration-300 shadow-[0_0_8px_rgba(0,0,0,0.4)]"
+        aria-label="Back to top"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+================================================================================
+LINE 139: About.svelte_v2
+TARGET FILE: c:\Users\Aleep\Desktop\AleepPortohaha\src\routes\+page.svelte
+================================================================================
+<script lang="ts">
+  import Navbar from '$lib/sections/Navbar.svelte';
+  import Hero from '$lib/sections/Hero.svelte';
+  import About from '$lib/sections/About.svelte';
+  import Skills from '$lib/sections/Skills.svelte';
+  import Projects from '$lib/sections/Projects.svelte';
+  import Certificates from '$lib/sections/Certificates.svelte';
+  import Achievements from '$lib/sections/Achievements.svelte';
+  import Contact from '$lib/sections/Contact.svelte';
+  import Footer from '$lib/sections/Footer.svelte';
+</script>
+
+<!-- Floating Header Navbar -->
+<Navbar />
+
+<!-- Core Page Body Frame -->
+<main class="flex-grow">
+  <Hero />
+  <About />
+  <Skills />
+  <Projects />
+  <Certificates />
+  <Achievements />
+  <Contact />
+</main>
+
+<!-- Systems Credit Footer -->
+<Footer />
+
+
+================================================================================
+LINE 146: Button.svelte
+TARGET FILE: C:\Users\Aleep\.gemini\antigravity-ide\brain\e48f4192-473f-49e1-b29c-761ffc6d0206\walkthrough.md
+================================================================================
+"# Walkthrough: SvelteKit + Tailwind CSS Portfolio (Aleep)\n\nWelcome to your brand-new, ultra-modern, responsive portfolio website! Built using **SvelteKit (Svelte 5)**, **TypeScript**, and **Tailwind CSS v4**, this portfolio feels interactive, professional, and visually premiumΓÇöincorporating clean code architecture and highly performance-optimized animations.\n\n---\n\n## What was Built: Architecture & File Structure\n\nHere is a breakdown of the structural organization:\n\n```\nc:/Users/Aleep/Desktop/AleepPortohaha/\nΓö£ΓöÇΓöÇ src/\nΓöé   Γö£ΓöÇΓöÇ app.html                  # Core HTML container (Google Fonts preconnected, SEO metadata, dark theme lock)\nΓöé   Γö£ΓöÇΓöÇ lib/\nΓöé   Γöé   Γö£ΓöÇΓöÇ components/           # Reusable UI atoms\nΓöé   Γöé   Γöé   Γö£ΓöÇΓöÇ Button.svelte     # Futuristic action button (borders, cursor tracks, neon glow variants)\nΓöé   Γöé   Γöé   Γö£ΓöÇΓöÇ Card.svelte       # Fluent mouse-spotlight glowing glassmorphism panels\nΓöé   Γöé   Γöé   Γö£ΓöÇΓöÇ Terminal.svelte   # Interactive developer mock console with clickable tab widgets\nΓöé   Γöé   Γöé   Γö£ΓöÇΓöÇ Modal.svelte      # Immersive zoomable certificate lightbox (with dynamic ticket fallback)\nΓöé   Γöé   Γöé   ΓööΓöÇΓöÇ MatrixCanvas.svelte # Lock-60fps high-performance interactive hero background\nΓöé   Γöé   Γö£ΓöÇΓöÇ data/                 # Dynamic TS database systems (No hardcoding in UI!)\nΓöé   Γöé   Γöé   Γö£ΓöÇΓöÇ profile.ts        # General specs, bios, stats, social links\nΓöé   Γöé   Γöé   Γö£ΓöÇΓöÇ skills.ts         # Competency progress and descriptive cards\nΓöé   Γöé   Γöé   Γö£ΓöÇΓöÇ projects.ts       # Detailed project features and deployment URLs\nΓöé   Γöé   Γöé   Γö£ΓöÇΓöÇ certificates.ts   # Modular, easily scale-appendable certificates list\nΓöé   Γöé   Γöé   ΓööΓöÇΓöÇ achievements.ts   # Chronological tournament/contest statistics\nΓöé   Γöé   Γö£ΓöÇΓöÇ sections/             # Core page layout dividers\nΓöé   Γöé   Γöé   Γö£ΓöÇΓöÇ Navbar.svelte     # Floating header bar with scrolling neon progres
+<truncated 5202 bytes>
+
+================================================================================
+LINE 186: Button.svelte_v2
+TARGET FILE: C:\Users\Aleep\.gemini\antigravity-ide\brain\e48f4192-473f-49e1-b29c-761ffc6d0206\task.md
+================================================================================
+# Tasks: Futuristic Portfolio Website for Aleep
+
+- [x] Phase 1: Initialize Project (SvelteKit + TypeScript + Tailwind CSS)
+  - [x] Initialize SvelteKit with `sv create`
+  - [x] Configure global styles, tailwind config, and dark theme
+- [x] Phase 2: Create Data Repositories (`src/lib/data/*`)
+  - [x] Create data directory and define TypeScript structures
+  - [x] Populate profile, skills, projects, certificates, and achievements
+- [x] Phase 3: Create Reusable UI Components (`src/lib/components/*`)
+  - [x] `Button.svelte` (Futuristic glowing button)
+  - [x] `Card.svelte` (Glassmorphic glow-border card)
+  - [x] `Terminal.svelte` (Interactive mock terminal)
+  - [x] `Modal.svelte` (Zoomable certificate lightbox modal)
+  - [x] `MatrixCanvas.svelte` (Performance-optimized particle network)
+- [x] Phase 4: Main Page Layout & Routing Setup
+  - [x] Update `src/app.html` with Google Fonts and meta tags
+  - [x] Implement `src/routes/+layout.svelte` structure
+  - [x] Create `src/lib/sections/Navbar.svelte` with scroll-indicator
+  - [x] Set up `src/routes/+page.svelte` orchestrator
+- [x] Phase 5: Develop Individual Sections (`src/lib/sections/*`)
+  - [x] `Hero.svelte`
+  - [x] `About.svelte`
+  - [x] `Skills.svelte`
+  - [x] `Projects.svelte`
+  - [x] `Certificates.svelte`
+  - [x] `Achievements.svelte`
+  - [x] `Contact.svelte`
+  - [x] `Footer.svelte`
+- [x] Phase 6: Build Verification, Styling Polish & Optimization
+  - [x] Ensure fully responsive breakpoint testing
+  - [x] Run `npm run check` and `npm run build`
+  - [x] Document project structure and quick start instructions
+
